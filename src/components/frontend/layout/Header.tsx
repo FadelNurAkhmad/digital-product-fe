@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useSearchParams, useRouter } from "next/navigation"; // ✅ App Router
-import React, {useContext, useEffect, useState} from "react";
+import React, { useContext, useEffect, useState } from "react";
 import ThemeToggle from "../other/ThemeToggle";
 import { AuthContext } from "@/context/AuthProvider";
 import { role } from "@/constants/role";
@@ -10,11 +10,11 @@ import { role } from "@/constants/role";
 type AnchorClick = React.MouseEventHandler<HTMLAnchorElement>;
 
 function NavLink({
-                   href,
-                   children,
-                   active,
-                   onClick,
-                 }: {
+  href,
+  children,
+  active,
+  onClick,
+}: {
   href: string;
   children: React.ReactNode;
   active: boolean;
@@ -44,7 +44,6 @@ export default function Header({ initialType }: { initialType?: string }) {
   const [isMounted, setIsMounted] = useState(false);
   useEffect(() => setIsMounted(true), []);
   if (!isMounted) return null;
-
 
   const type = (initialType ?? searchParams.get("type") ?? undefined) as
     | "course"
@@ -78,30 +77,46 @@ export default function Header({ initialType }: { initialType?: string }) {
         <div className="h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 font-bold">
             <span className="w-10 h-10 text-sm rounded-full grid place-items-center bg-primary/10 text-primary">
-              BWA
+              KDA
             </span>
-            BWADigital
+            KelasDigital
           </Link>
 
           <nav className="hidden md:flex items-center gap-1 mr-6">
-            <NavLink href="/" active={isHome}>Beranda</NavLink>
-            <NavLink href="/products?type=course" active={isCourse}>E-course</NavLink>
-            <NavLink href="/products?type=ebook" active={isEbook}>E-book</NavLink>
-            <NavLink href="/products?type=webinar" active={isWebinar}>Webinar</NavLink>
+            <NavLink href="/" active={isHome}>
+              Beranda
+            </NavLink>
+            <NavLink href="/products?type=course" active={isCourse}>
+              E-course
+            </NavLink>
+            <NavLink href="/products?type=ebook" active={isEbook}>
+              E-book
+            </NavLink>
+            <NavLink href="/products?type=webinar" active={isWebinar}>
+              Webinar
+            </NavLink>
 
             {user && user.role === role.User ? (
-            <>
-              <NavLink href="/my-learning" active={isDashboard} onClick={() => setOpen(false)}>
-                Dashboard
-              </NavLink>
-              <NavLink href="" active={false} onClick={handleLogout}>
-                Logout
-              </NavLink>
-            </>
+              <>
+                <NavLink
+                  href="/my-learning"
+                  active={isDashboard}
+                  onClick={() => setOpen(false)}
+                >
+                  Dashboard
+                </NavLink>
+                <NavLink href="" active={false} onClick={handleLogout}>
+                  Logout
+                </NavLink>
+              </>
             ) : (
-            <NavLink href="/sign-in" active={isLogin} onClick={() => setOpen(false)}>
-              Login
-            </NavLink>
+              <NavLink
+                href="/sign-in"
+                active={isLogin}
+                onClick={() => setOpen(false)}
+              >
+                Login
+              </NavLink>
             )}
           </nav>
 
@@ -123,19 +138,35 @@ export default function Header({ initialType }: { initialType?: string }) {
             <NavLink href="/" active={isHome} onClick={() => setOpen(false)}>
               Beranda
             </NavLink>
-            <NavLink href="/products?type=course" active={isCourse} onClick={() => setOpen(false)}>
+            <NavLink
+              href="/products?type=course"
+              active={isCourse}
+              onClick={() => setOpen(false)}
+            >
               E-course
             </NavLink>
-            <NavLink href="/products?type=ebook" active={isEbook} onClick={() => setOpen(false)}>
+            <NavLink
+              href="/products?type=ebook"
+              active={isEbook}
+              onClick={() => setOpen(false)}
+            >
               E-book
             </NavLink>
-            <NavLink href="/products?type=webinar" active={isWebinar} onClick={() => setOpen(false)}>
+            <NavLink
+              href="/products?type=webinar"
+              active={isWebinar}
+              onClick={() => setOpen(false)}
+            >
               Webinar
             </NavLink>
 
             {user ? (
               <>
-                <NavLink href="/my-learning" active={isDashboard} onClick={() => setOpen(false)}>
+                <NavLink
+                  href="/my-learning"
+                  active={isDashboard}
+                  onClick={() => setOpen(false)}
+                >
                   Dashboard
                 </NavLink>
                 <NavLink href="" active={false} onClick={handleLogout}>
@@ -143,7 +174,11 @@ export default function Header({ initialType }: { initialType?: string }) {
                 </NavLink>
               </>
             ) : (
-              <NavLink href="/sign-in" active={isLogin} onClick={() => setOpen(false)}>
+              <NavLink
+                href="/sign-in"
+                active={isLogin}
+                onClick={() => setOpen(false)}
+              >
                 Login
               </NavLink>
             )}
